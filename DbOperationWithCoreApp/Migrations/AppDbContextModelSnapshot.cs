@@ -22,6 +22,27 @@ namespace DbOperationWithCoreApp.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("DbOperationWithCoreApp.Data.Author", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("authors");
+                });
+
             modelBuilder.Entity("DbOperationWithCoreApp.Data.Book", b =>
                 {
                     b.Property<int>("Id")
@@ -29,6 +50,9 @@ namespace DbOperationWithCoreApp.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AuthorId")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("datetime2");
@@ -51,6 +75,8 @@ namespace DbOperationWithCoreApp.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
 
                     b.HasIndex("LanguageId");
 
@@ -179,11 +205,17 @@ namespace DbOperationWithCoreApp.Migrations
 
             modelBuilder.Entity("DbOperationWithCoreApp.Data.Book", b =>
                 {
+                    b.HasOne("DbOperationWithCoreApp.Data.Author", "author")
+                        .WithMany()
+                        .HasForeignKey("AuthorId");
+
                     b.HasOne("DbOperationWithCoreApp.Data.Language", "language")
                         .WithMany("Books")
                         .HasForeignKey("LanguageId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("author");
 
                     b.Navigation("language");
                 });

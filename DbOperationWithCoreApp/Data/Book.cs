@@ -12,9 +12,12 @@ namespace DbOperationWithCoreApp.Data
         public DateTime CreatedOn { get; set; }
 
         public int LanguageId { get; set; }
+        public int? AuthorId { get; set; }
 
 
-        public Language language { get; set; }
+        public Language? language { get; set; }
+        public Author? author { get; set; }
+
 
     }
 }
